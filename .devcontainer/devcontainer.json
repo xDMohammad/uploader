@@ -1,0 +1,17 @@
+{
+  "name": "GitLaunch Cloud Server",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [
+    5000
+  ],
+  "portsAttributes": {
+    "5000": {
+      "label": "App Server",
+      "onAutoForward": "openPreview",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "if [ -f requirements.txt ]; then pip install -r requirements.txt; elif [ -f pyproject.toml ]; then pip install -e .; fi",
+  "postAttachCommand": "nohup bash -lc 'python app.py' > /tmp/gitlaunch-server.log 2>&1 &",
+  "waitFor": "postCreateCommand"
+}
